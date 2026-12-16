@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "npm run build && node --test && npm run typecheck",
+    "test": "npm run build && node --test test/*.test.js && npm run typecheck",
     "prepack": "npm run build",
     "typecheck": "tsc -p test/types/tsconfig.node.json && tsc -p test/types/tsconfig.bundler.json"
   },
