@@ -1,11 +1,14 @@
 {
   "name": "torogoz",
-  "version": "1.0.8",
+  "version": "2.0.0",
   "description": "Es una libreria de utilidades para salvadoreños",
-  "main": "index.js",
+  "main": "./dist/torogoz.cjs",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test && npm run typecheck",
+    "prepack": "npm run build",
+    "typecheck": "tsc -p test/types/tsconfig.node.json && tsc -p test/types/tsconfig.bundler.json"
   },
   "keywords": [
     "javascript",
@@ -23,10 +26,40 @@
   "license": "ISC",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gerardofloresdev/Torogoz.git"
+    "url": "git+https://github.com/dgerardoflores/Torogoz.git"
   },
   "bugs": {
-    "url": "https://github.com/gerardofloresdev/Torogoz/issues"
+    "url": "https://github.com/dgerardoflores/Torogoz/issues"
   },
-  "homepage": "https://github.com/gerardofloresdev/Torogoz#readme"
+  "homepage": "https://github.com/dgerardoflores/Torogoz#readme",
+  "engines": {
+    "node": ">=18.20"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.20",
+    "@babel/preset-env": "^7.29.20",
+    "@types/react": "^19.3.4",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "module": "./dist/torogoz.js",
+  "types": "./dist/torogoz.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/torogoz.d.ts",
+        "default": "./dist/torogoz.js"
+      },
+      "require": {
+        "types": "./dist/torogoz.d.cts",
+        "default": "./dist/torogoz.cjs"
+      }
+    }
+  },
+  "unpkg": "./dist/torogoz.umd.js",
+  "jsdelivr": "./dist/torogoz.umd.js",
+  "files": [
+    "dist",
+    "README.md"
+  ]
 }

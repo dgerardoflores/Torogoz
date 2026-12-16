@@ -1,6 +1,8 @@
-const TypeDocuments = {
+const TypeDocuments = Object.freeze({
     DUI: 'DUI',
     NIT: 'NIT',
- };
+    NRC: 'NRC',
+    LICENCIA: 'LICENCIA'
+});
 
- export default Object.freeze(TypeDocuments);
+export default TypeDocuments;

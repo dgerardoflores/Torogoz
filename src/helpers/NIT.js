@@ -1,93 +1,103 @@
-class NIT {
-    static validate(nit) {
-        const regex = /((^\d{4})-(\d{6})-(\d{3})-(\d$))|(^\d{14}$)/;
+import { normalizeDui, calculateDuiCheckDigit } from './DUI.js';
 
-        if (!regex.test(nit)) return false;
-
-        const [municipality, birthdate, correlative, verifier] = nit.includes('-')
-            ? nit.split('-')
-            : splitNIT(nit);
-
-        if (!NIT.isMunicipalityCode(municipality) || !NIT.isDate(birthdate)) {
-            return false;
-        }
-
-        const digits = municipality + birthdate + correlative;
-        const sum = correlative.startsWith('0')
-            ? NIT.calculateNitVerificationOldFormat(digits)
-            : NIT.calculateNitVerification(digits);
-
-        return parseInt(verifier) === sum;
-    }
-
-    static isMunicipalityCode(code) {
-        return code.length === 4 && (code.startsWith('9') || NIT.isNationalCode(code));
-    }
-
-    static isNationalCode(code) {
-        if (!code.startsWith('0') && !code.startsWith('1')) return false;
-
-        const department = code.substring(0, 2);
-        const municipality = code.substring(2);
-
-        return municipalitiesLookup[department] >= parseInt(municipality);
-    }
-
-    static isDate(str) {
-        const digitsNITYear = str.substring(4);
-        const digitsActualYear = new Date().getFullYear().toString().substr(-2) + 1;
-
-        const year = digitsNITYear >= digitsActualYear ? ('19' + digitsNITYear) : ('20' + digitsNITYear);
-        const month = str.substring(2, 4);
-        const day = str.substring(0, 2);
-
-        const date = new Date(year + '/' + month + '/' + day);
-
-        return date && parseInt(date.getMonth()) + 1 === parseInt(month);
-    }
-
-    static calculateNitVerificationOldFormat(digits) {
-        const lengthDigits = digits.length;
-        let sum = 0;
-
-        for (let i = 0; i < lengthDigits; i++) {
-            sum += parseInt(digits[i]) * (digits.length + 1 - i);
-        }
-
-        sum %= 11;
-        
-        return sum;
-    }
-
-    static calculateNitVerification(digits) {
-        const lengthDigits = digits.length;
-        let sum = 0;
-
-        for (let i = 0; i < lengthDigits; i++) {
-            sum += parseInt(digits[i]) * (3 + 6 * Math.floor(Math.abs((i + 5) / 6)) - (i + 1));
-        }
-
-        sum %= 11;
-
-        return sum > 1 ? 11 - sum : 0;
-    }
+const MUNICIPALITY_LIMITS = {
+    '01': 12, '02': 13, '03': 16, '04': 33, '05': 22, '06': 19, '07': 16,
+    '08': 22, '09': 9, '10': 13, '11': 23, '12': 20, '13': 26, '14': 18
 };
 
-const municipalitiesLookup = {
-    '01': 12,
-    '02': 13,
-    '03': 16,
-    '04': 33,
-    '05': 22,
-    '06': 19,
-    '07': 16,
-    '08': 22,
-    '09': 9,
-    '10': 13,
-    '11': 23,
-    '12': 20,
-    '13': 26,
-    '14': 18,
-};
+function isMunicipalityCode(code) {
+    if (code[0] === '9') return true;
+    const limit = MUNICIPALITY_LIMITS[code.slice(0, 2)];
+    const municipality = Number(code.slice(2));
+    return limit !== undefined && municipality >= 1 && municipality <= limit;
+}
 
-export default NIT;
+function isDate(value) {
+    const day = Number(value.slice(0, 2));
+    const month = Number(value.slice(2, 4));
+    const year = Number(value.slice(4));
+    const today = new Date();
+    // A two-digit year is ambiguous. Interpret later years as belonging to the prior century.
+    const century = year > today.getFullYear() % 100 ? 1900 : 2000;
+    const fullYear = century + year;
+    const date = new Date(fullYear, month - 1, day);
+    const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+    return date.getFullYear() === fullYear
+        && date.getMonth() === month - 1
+        && date.getDate() === day
+        && date <= startOfToday;
+}
+
+function formatNit(digits) {
+    return digits.slice(0, 4) + '-' + digits.slice(4, 10) + '-'
+        + digits.slice(10, 13) + '-' + digits.slice(13);
+}
+
+function nitDigits(value) {
+    if (typeof value !== 'string') return null;
+    const text = value.trim();
+    if (!/^(?:\d{4}-\d{6}-\d{3}-\d|\d{14})$/.test(text)) return null;
+    return text.replace(/-/g, '');
+}
+
+// Calculate the checksum for a 13-digit base. The series determines the weights.
+export function calculateNitCheckDigit(base) {
+    if (typeof base !== 'string') return null;
+    const text = base.trim();
+    if (!/^(?:\d{4}-\d{6}-\d{3}|\d{13})$/.test(text)) return null;
+
+    const digits = text.replace(/-/g, '');
+    const legacy = Number(digits.slice(10, 13)) <= 100;
+    let sum = 0;
+    for (let i = 0; i < digits.length; i++) {
+        const weight = legacy
+            ? digits.length + 1 - i
+            : 3 + 6 * Math.floor((i + 5) / 6) - (i + 1);
+        sum += Number(digits[i]) * weight;
+    }
+    const remainder = sum % 11;
+    return String(legacy ? remainder % 10 : remainder > 1 ? 11 - remainder : 0);
+}
+
+// Formatting is independent of checksum and registration status.
+export function normalizeNit(document) {
+    const dui = normalizeDui(document);
+    if (dui) return dui;
+    const digits = nitDigits(document);
+    return digits ? formatNit(digits) : null;
+}
+
+export function inspectNit(document) {
+    const normalized = normalizeNit(document);
+    const result = { valid: false, kind: null, normalized, reason: 'INVALID_FORMAT', expectedCheckDigit: null };
+    if (!normalized) return result;
+
+    const dui = normalizeDui(normalized);
+    if (dui) {
+        result.kind = 'dui';
+        result.expectedCheckDigit = calculateDuiCheckDigit(dui.slice(0, 8));
+        result.valid = result.expectedCheckDigit === dui[9];
+        result.reason = result.valid ? null : 'INVALID_CHECK_DIGIT';
+        return result;
+    }
+
+    const digits = normalized.replace(/-/g, '');
+    result.kind = 'nit';
+    if (!isMunicipalityCode(digits.slice(0, 4))) {
+        result.reason = 'INVALID_MUNICIPALITY';
+        return result;
+    }
+    if (!isDate(digits.slice(4, 10))) {
+        result.reason = 'INVALID_DATE';
+        return result;
+    }
+    result.expectedCheckDigit = calculateNitCheckDigit(digits.slice(0, 13));
+    result.valid = result.expectedCheckDigit === digits[13];
+    result.reason = result.valid ? null : 'INVALID_CHECK_DIGIT';
+    return result;
+}
+
+export function validateNIT(document) {
+    return inspectNit(document).valid;
+}
