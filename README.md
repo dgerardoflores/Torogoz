@@ -91,3 +91,9 @@ npm run build
 - [Sertracen](https://portal.sertracen.com.sv/consultalicweb)
 
 Licencia ISC.
+
+## Publicación
+
+Cada push a `main` ejecuta las pruebas y publica en npm mediante Trusted Publishing. Si la versión de `package.json` ya está publicada, el workflow incrementa el parche respecto a `latest` durante la publicación. El cambio de versión se realiza en el entorno de CI.
+
+Trabaja en `dev` y abre un pull request hacia `main`.
