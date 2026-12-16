@@ -1,14 +1,13 @@
-import TypeDocuments from '../interfaces/typeDocuments.js';
 import { inspectDui } from './DUI.js';
 import { inspectNit } from './NIT.js';
 import { inspectNrc } from './NRC.js';
 import { inspectLicense } from './License.js';
 
 const inspectors = {
-    [TypeDocuments.DUI]: inspectDui,
-    [TypeDocuments.NIT]: inspectNit,
-    [TypeDocuments.NRC]: inspectNrc,
-    [TypeDocuments.LICENCIA]: inspectLicense
+    DUI: inspectDui,
+    NIT: inspectNit,
+    NRC: inspectNrc,
+    LICENCIA: inspectLicense
 };
 
 export function inspectDocument(input) {
@@ -21,6 +20,6 @@ export function inspectDocument(input) {
     return {
         ...result,
         typeDocument: input.typeDocument,
-        verification: input.typeDocument === TypeDocuments.NRC ? 'format' : 'checksum'
+        verification: input.typeDocument === 'NRC' ? 'format' : 'checksum'
     };
 }

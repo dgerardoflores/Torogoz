@@ -20,6 +20,31 @@ FIELDS = {
     "regimen": "028", "recintoFiscal": "027", "codigoRetencionMH": "006"
 }
 
+def nullable_paths(schema, fields):
+    """Collect nullable nodes along catalog paths from the pinned JSON schema."""
+    result = set()
+
+    def nullable(node):
+        types = node.get("type", [])
+        return types == "null" or isinstance(types, list) and "null" in types
+
+    for field in fields:
+        node, prefix = schema, []
+        for segment in field["path"]:
+            array = segment.endswith("[]")
+            key = segment[:-2] if array else segment
+            node = node["properties"][key]
+            prefix.append(key)
+            if nullable(node):
+                result.add(".".join(prefix))
+            if array:
+                prefix[-1] += "[]"
+                node = node["items"]
+                if nullable(node):
+                    result.add(".".join(prefix))
+    return sorted(result)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-dir", type=Path, help="Directorio local con JSON de referencia")
@@ -71,7 +96,7 @@ def main():
                 walk(node["items"], path[:-1] + [path[-1] + "[]"] if path else path)
 
         walk(schema, [])
-        rules[code] = {"schema": name, "fields": fields}
+        rules[code] = {"schema": name, "fields": fields, "nullablePaths": nullable_paths(schema, fields)}
     out = Path(__file__).resolve().parent.parent / "src/assets/dte"
     out.mkdir(parents=True, exist_ok=True)
     territory = json.loads((out.parent / "json/territory.json").read_text(encoding="utf-8"))

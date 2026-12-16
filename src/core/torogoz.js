@@ -1,6 +1,5 @@
 import { validatePhone, formatPhone, inspectPhone, getPhoneType } from '../helpers/Phone.js';
 import { getHolidays, isHoliday } from '../helpers/Holidays.js';
-import TypeDocuments from '../interfaces/typeDocuments.js';
 import { validateDUI, normalizeDui, calculateDuiCheckDigit } from '../helpers/DUI.js';
 import { validateNIT, normalizeNit, calculateNitCheckDigit, inspectNit } from '../helpers/NIT.js';
 import { compactNrc, normalizeNrc, validateNrcFormat } from '../helpers/NRC.js';
@@ -11,10 +10,10 @@ import { inspectDocument } from '../helpers/Documents.js';
 import * as Location from '../helpers/Location.js';
 
 const validators = {
-    [TypeDocuments.DUI]: validateDUI,
-    [TypeDocuments.NIT]: validateNIT,
-    [TypeDocuments.NRC]: validateNrcFormat,
-    [TypeDocuments.LICENCIA]: validateLicense
+    DUI: validateDUI,
+    NIT: validateNIT,
+    NRC: validateNrcFormat,
+    LICENCIA: validateLicense
 };
 
 class Torogoz {

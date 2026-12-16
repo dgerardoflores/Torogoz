@@ -36,22 +36,40 @@ export function findDteEntries(id, code, scope) {
     ).map(item => ({ ...item }));
 }
 
-function walk(value, path, index, display, visit, parent) {
-    if (value === undefined || value === null) return;
+// Only inspect paths covered by catalog rules. Missing fields are left to a schema validator.
+function walk(value, path, index, display, schemaPath, nullable, visit, invalid, parent) {
+    if (value === undefined) return;
+    if (value === null) {
+        if (!nullable.includes(schemaPath)) invalid(display, 'INVALID_NULL');
+        return;
+    }
     if (index === path.length) {
         visit(value, display, parent);
+        return;
+    }
+    if (typeof value !== 'object' || Array.isArray(value)) {
+        invalid(display, 'INVALID_STRUCTURE');
         return;
     }
     const segment = path[index];
     const array = segment.slice(-2) === '[]';
     const key = array ? segment.slice(0, -2) : segment;
+    if (!Object.prototype.hasOwnProperty.call(value, key)) return;
     const child = value[key];
     const next = display ? display + '.' + key : key;
+    const nextSchema = schemaPath ? schemaPath + '.' + key : key;
     if (array) {
-        if (Array.isArray(child)) child.forEach((item, i) =>
-            walk(item, path, index + 1, next + '[' + i + ']', visit, value));
+        if (child === undefined) return;
+        if (child === null) {
+            if (!nullable.includes(nextSchema)) invalid(next, 'INVALID_NULL');
+        } else if (!Array.isArray(child)) {
+            invalid(next, 'INVALID_STRUCTURE');
+        } else {
+            child.forEach((item, i) => walk(item, path, index + 1, next + '[' + i + ']',
+                nextSchema + '[]', nullable, visit, invalid, value));
+        }
     } else {
-        walk(child, path, index + 1, next, visit, value);
+        walk(child, path, index + 1, next, nextSchema, nullable, visit, invalid, value);
     }
 }
 
@@ -62,8 +80,16 @@ export function validateDteCatalogFields(document) {
         return { valid: false, issues: [{ path: 'identificacion.tipoDte', code: 'UNSUPPORTED_DTE', catalog: 'CAT-002' }] };
     }
     const issues = [];
+    const structuralIssues = new Set();
+    const invalid = (path, code, catalog) => {
+        const key = path + ':' + code;
+        if (!structuralIssues.has(key)) {
+            structuralIssues.add(key);
+            issues.push({ path, code, catalog });
+        }
+    };
     for (const field of rules[type].fields) {
-        walk(document, field.path, 0, '', (value, path, parent) => {
+        walk(document, field.path, 0, '', '', rules[type].nullablePaths, (value, path, parent) => {
             const entries = catalogs[field.catalog].valores;
             const correctType = field.number ? Number.isInteger(value) : typeof value === 'string';
             const department = (field.catalog === 'CAT-008' || field.catalog === 'CAT-013')
@@ -80,7 +106,7 @@ export function validateDteCatalogFields(document) {
                 territoryMap[parent.departamento + '-' + value] !== parent.municipio) {
                 issues.push({ path, code: 'INCONSISTENT_TERRITORY', catalog: field.catalog });
             }
-        });
+        }, (path, code) => invalid(path, code, field.catalog));
     }
     return { valid: issues.length === 0, issues };
 }

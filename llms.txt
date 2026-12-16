@@ -6,6 +6,14 @@ Torogoz provides ESM and CommonJS subpath exports with TypeScript types. Documen
 
 ## Documentation
 
+- [API reference](https://github.com/dgerardoflores/Torogoz/blob/main/docs/api.md): Exported functions and return values.
+- [Integration](https://github.com/dgerardoflores/Torogoz/blob/main/docs/integration.md): React, Angular, Vue, CommonJS and browser examples.
+- [Documents](https://github.com/dgerardoflores/Torogoz/blob/main/docs/documents.md): Local validation and its limits.
+- [DTE](https://github.com/dgerardoflores/Torogoz/blob/main/docs/dte.md): Catalog lookup and validation scope.
+- [Territory](https://github.com/dgerardoflores/Torogoz/blob/main/docs/territory.md): Current and historical divisions.
+- [Phones](https://github.com/dgerardoflores/Torogoz/blob/main/docs/phone.md): Salvadoran phone formats.
+- [Holidays](https://github.com/dgerardoflores/Torogoz/blob/main/docs/holidays.md): National and local calendar options.
+
 - [README](https://github.com/dgerardoflores/Torogoz/blob/main/README.md): Installation, API examples and limitations.
 - [Assistant usage guide](https://github.com/dgerardoflores/Torogoz/blob/main/skills/torogoz/SKILL.md): Task-specific imports and examples.
 - [Data sources](https://github.com/dgerardoflores/Torogoz/blob/main/docs/data-sources.md): References and verification limits.

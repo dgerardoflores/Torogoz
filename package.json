@@ -11,7 +11,8 @@
     "typecheck": "tsc -p test/types/tsconfig.node.json && tsc -p test/types/tsconfig.bundler.json",
     "size": "node scripts/size.mjs",
     "compress": "node scripts/size.mjs --compress",
-    "size:readme": "node scripts/size.mjs --readme"
+    "size:readme": "node scripts/size.mjs --readme",
+    "size:imports": "node scripts/size-consumers.mjs"
   },
   "keywords": [
     "el-salvador",
@@ -170,7 +171,7 @@
   "files": [
     "dist",
     "README.md",
-    "docs/data-sources.md",
+    "docs",
     "llms.txt",
     "skills/torogoz/SKILL.md"
   ],

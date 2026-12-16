@@ -54,3 +54,21 @@ test('rejects a district belonging to another municipality in the same departmen
         path: 'emisor.direccion.distrito', code: 'INCONSISTENT_TERRITORY', catalog: 'CAT-008'
     }]);
 });
+
+test('rejects malformed catalog paths while preserving schema-nullable fields', () => {
+    const result = validateDteCatalogFields({
+        identificacion: { tipoDte: '01', ambiente: null, tipoContingencia: null },
+        cuerpoDocumento: 'incorrecto',
+        resumen: { pagos: [null] }
+    });
+    assert.equal(result.valid, false);
+    assert.deepEqual(result.issues.map(({ path, code }) => [path, code]).sort(), [
+        ['identificacion.ambiente', 'INVALID_NULL'],
+        ['cuerpoDocumento', 'INVALID_STRUCTURE'],
+        ['resumen.pagos[0]', 'INVALID_NULL']
+    ].sort());
+    assert.equal(validateDteCatalogFields({
+        identificacion: { tipoDte: '01', tipoContingencia: null },
+        cuerpoDocumento: [{ codTributo: null, tributos: null }]
+    }).valid, true);
+});

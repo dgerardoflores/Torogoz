@@ -11,7 +11,7 @@ export interface DteCatalog {
 }
 export interface DteCatalogIssue {
     path: string;
-    code: 'UNSUPPORTED_DTE' | 'INVALID_CATALOG_CODE' | 'INCONSISTENT_TERRITORY';
+    code: 'UNSUPPORTED_DTE' | 'INVALID_CATALOG_CODE' | 'INCONSISTENT_TERRITORY' | 'INVALID_NULL' | 'INVALID_STRUCTURE';
     catalog: string;
 }
 export interface DteCatalogValidation {

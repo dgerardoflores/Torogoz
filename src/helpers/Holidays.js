@@ -1,5 +1,5 @@
 // Calendar based on the private-sector Labor Code and special holiday decrees.
-export const HOLIDAY_SOURCES = Object.freeze({
+export const HOLIDAY_SOURCES = /* @__PURE__ */ Object.freeze({
     laborCode: 'https://www.asamblea.gob.sv/sites/default/files/documents/decretos/A740402C-BD65-41DF-894A-0B72A3106F35.pdf',
     mother: 'https://www.asamblea.gob.sv/leyes-y-decretos/view/2754',
     father: 'https://www.asamblea.gob.sv/leyes-y-decretos/view/1290',

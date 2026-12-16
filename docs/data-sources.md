@@ -10,6 +10,8 @@ Consulta y revisión del 16/12/2026. Las fuentes pueden cambiar después de esta
 - `expansion` está expresado en km² según la tabla 1.1 de la [EHPM 2022 del BCR](https://elsalvadorinfo.net/wp-content/uploads/2023/04/2022-Multipurpose-Household-Survey.pdf), consultada en una copia pública. Es una referencia histórica.
 - `ISO` corresponde a [ISO 3166-2:SV](https://www.iso.org/obp/ui/#iso:code:3166:SV).
 
+Los archivos compactos de ejecución se generan a partir de los catálogos territoriales originales con `python3 scripts/pack-territory.py`. Usa `--check` para comprobar que están sincronizados. Las pruebas comparan todas las respuestas actuales e históricas con las fuentes locales.
+
 ## Catálogo histórico
 
 Se corrigieron nombres conforme al decreto 762 y códigos postales de Zacatecoluca y La Unión donde coincidieron [Listasal](https://www.listasal.info/municipios/) y [El Salvador es Hermoso](https://elsalvadoreshermoso.com/codigos-postales-el-salvador/). Para Alegría se utilizó también [Código Postal Latinoamérica](https://www.codigopostal.lat/el-salvador/Usulutan/), que coincide con el segundo directorio.
@@ -18,9 +20,19 @@ El campo `postalCode` conserva el formato histórico de cinco posiciones con cer
 
 ## DTE
 
-Los 33 catálogos se compararon todos sus valores JSON con la [transcripción Open Factura](https://github.com/xaviigna/openfactura/tree/9a01e80d7497f0016ab812553906fc2aa607ab0a/packages/dte/src/catalogs) fijada en el importador. Se conserva su licencia MIT. La descarga directa desde [Hacienda](https://www.mh.gob.sv/facturacion-electronica/) devolvió 403. El [aviso de actualización de julio de 2026](https://gosocket.net/centro-de-recursos/publica-una-nueva-version-de-catalogos-para-el-sistema-de-transmision-de-los-dte/) identifica cambios en CAT-013 y CAT-027. No se certifica equivalencia completa con el Excel oficial vigente.
+Los 33 catálogos proceden de la [transcripción Open Factura](https://github.com/xaviigna/openfactura/tree/9a01e80d7497f0016ab812553906fc2aa607ab0a/packages/dte/src/catalogs) fijada en el importador. Se conserva su licencia MIT. La página de [Hacienda](https://www.mh.gob.sv/facturacion-electronica/) devolvió 403 en este entorno. No se ha certificado equivalencia completa con el Excel oficial.
 
-Las reglas comprueban códigos presentes y la relación departamento/municipio/distrito cuando se proporcionan los tres. No validan todo el esquema, condiciones fiscales, firma ni aceptación por Hacienda.
+El 16/12/2026 se contrastaron los códigos y sus multiplicidades de CAT-002, 005, 006, 015, 022, 023, 024, 028 y 033 con la [transcripción independiente de Catálogos V1.1](https://hazconta.com/leyes/catdte/preliminar). Coincidieron los códigos. Hay diferencias de puntuación y espacios en algunas etiquetas de CAT-024 y CAT-028. Esta comparación no verifica por sí sola las secciones de tributos ni todas las etiquetas. El [aviso de julio de 2026](https://gosocket.net/centro-de-recursos/publica-una-nueva-version-de-catalogos-para-el-sistema-de-transmision-de-los-dte/) identifica los cambios CAT-013 (Cabañas Este/Oeste) y CAT-027 (43, Z.F. INHDELVA), presentes en los datos locales.
+
+Para completar el cotejo oficial, descarga el Excel desde Hacienda y prepara una exportación JSON revisada con la estructura de `src/assets/dte/catalogs.json`. Conserva códigos como cadenas, departamento y sección cuando correspondan. Ejecuta:
+
+```bash
+node scripts/compare-dte-catalogs.mjs /ruta/al/export-oficial.json
+```
+
+El comparador exige los 33 catálogos, detecta códigos ausentes, sobrantes, duplicados y diferencias de etiquetas. Devuelve 0 si coinciden, 1 si hay diferencias y 2 si la entrada es inválida. La procedencia del archivo y su conversión desde Excel requieren revisión humana. Registra la URL, fecha, versión y SHA-256 del archivo oficial al realizar esa revisión.
+
+Las reglas comprueban códigos presentes, estructuras y valores nulos en rutas de catálogo, según la nulabilidad de los esquemas fijados. También comprueban la relación departamento/municipio/distrito cuando se proporcionan los tres. Los campos ausentes quedan fuera de esta comprobación. No validan todo el esquema, condiciones fiscales, firma ni aceptación por Hacienda.
 
 ## Documentos y teléfonos
 

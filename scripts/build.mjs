@@ -3,11 +3,15 @@ import { transformSync } from '@babel/core';
 import presetEnv from '@babel/preset-env';
 import { mkdir, writeFile, copyFile } from 'node:fs/promises';
 
+// Preserve purity hints for downstream bundlers after esbuild minification.
+// These calls freeze literal metadata objects only.
+const annotateMetadata = code => code.replace(/Object\.freeze\(\{/g, '/* @__PURE__ */Object.freeze({');
+
 await mkdir('dist', { recursive: true });
 const common = { entryPoints: ['index.js'], bundle: true, platform: 'neutral', target: 'es2018', write: false, minify: true, legalComments: 'none' };
 for (const [format, file] of [['esm', 'torogoz.js'], ['cjs', 'torogoz.cjs']]) {
     const result = await build({ ...common, format });
-    await writeFile('dist/' + file, result.outputFiles[0].text);
+    await writeFile('dist/' + file, format === 'esm' ? annotateMetadata(result.outputFiles[0].text) : result.outputFiles[0].text);
 }
 const result = await build({ ...common, format: 'iife', globalName: 'TorogozBundle' });
 const legacy = transformSync(result.outputFiles[0].text, {
@@ -46,7 +50,7 @@ for (const [name, exports] of Object.entries(modules)) {
         const output = await build({
             ...common, entryPoints: ['src/modules/' + name + '.js'], format
         });
-        await writeFile('dist/' + name + '.' + extension, output.outputFiles[0].text);
+        await writeFile('dist/' + name + '.' + extension, format === 'esm' ? annotateMetadata(output.outputFiles[0].text) : output.outputFiles[0].text);
         await writeFile('dist/' + name + '.' + declaration,
             'export { ' + exports + " } from './torogoz." + reference + "';\n" +
             (name === 'holidays' ? "export type { Holiday, HolidayType, HolidayOptions, AdditionalHoliday } from './torogoz." + reference + "';\n" : '') +

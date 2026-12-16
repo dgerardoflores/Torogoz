@@ -19,6 +19,8 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
@@ -26,6 +28,9 @@ jobs:
           package-manager-cache: false
       - run: npm install --global npm@11.16.0
       - run: npm ci
+      - run: python3 scripts/pack-territory.py --check
       - run: npm test
-      - run: node scripts/release-version.mjs
-      - run: npm publish --access public
+      - id: release
+        run: node scripts/release-version.mjs
+      - if: steps.release.outputs.publish == 'true'
+        run: npm publish --access public
