@@ -15,8 +15,11 @@ test('ES modules and CommonJS expose the same API', () => {
 
 test('UMD works as a browser global without modern array or object APIs', () => {
     const context = vm.createContext({});
-    vm.runInContext('self = this; Array.prototype.find = undefined; Array.prototype.flatMap = undefined; Array.prototype.includes = undefined; String.prototype.includes = undefined; String.prototype.startsWith = undefined; Object.assign = undefined; this.structuredClone = undefined; this.Symbol = undefined;', context);
+    vm.runInContext('self = this; Array.prototype.find = undefined; Array.prototype.flatMap = undefined; Array.prototype.includes = undefined; String.prototype.includes = undefined; String.prototype.startsWith = undefined; Object.assign = undefined; this.structuredClone = undefined; this.Symbol = undefined; Number.isInteger = undefined;', context);
     vm.runInContext(readFileSync(new URL('../dist/torogoz.umd.js', import.meta.url), 'utf8'), context);
+    assert.equal(context.TorogozLib.Torogoz.isHoliday('2027-12-25'), true);
+    assert.equal(context.TorogozLib.Torogoz.validatePhone('+503 7890-1234'), true);
+    assert.equal(context.TorogozLib.Torogoz.formatPhone('22223333', 'e164'), '+50322223333');
     assert.equal(context.TorogozLib.Torogoz.getDepartments().length, 14);
     assert.equal(context.TorogozLib.Torogoz.getDistricts('06-23').length, 5);
     assert.equal(context.TorogozLib.Torogoz.validateDocument({ typeDocument: 'DUI', document: '00160177-3' }), false);

@@ -7,19 +7,27 @@ function indexById(items) {
     return index;
 }
 
-const departmentIndex = indexById(departments);
-const municipalityIndex = Object.create(null);
-const districtIndex = Object.create(null);
+// Build lookup tables on demand so unused catalogs can be removed by bundlers.
+let departmentIndex;
+let municipalityIndex;
+let districtIndex;
+let legacyIndex;
 
-departments.forEach(department => {
-    department.municipalities.forEach(municipality => {
-        municipalityIndex[municipality.id] = municipality;
-        municipality.districts.forEach(district => {
-            districtIndex[district.id] = district;
+function currentIndexes() {
+    if (!departmentIndex) {
+        departmentIndex = indexById(departments);
+        municipalityIndex = Object.create(null);
+        districtIndex = Object.create(null);
+        departments.forEach(department => {
+            department.municipalities.forEach(municipality => {
+                municipalityIndex[municipality.id] = municipality;
+                municipality.districts.forEach(district => {
+                    districtIndex[district.id] = district;
+                });
+            });
         });
-    });
-});
-const legacyIndex = indexById(legacyDepartments);
+    }
+}
 
 // Catalog entries contain only JSON values. Return copies to protect the catalog.
 function copy(value) {
@@ -39,19 +47,23 @@ export function getDepartments() {
 }
 
 export function getCurrentMunicipalities(departmentId) {
+    currentIndexes();
     return copy(requireEntry(departmentIndex, departmentId, 'department').municipalities);
 }
 
 export function getDistricts(municipalityId) {
+    currentIndexes();
     return copy(requireEntry(municipalityIndex, municipalityId, 'municipality').districts);
 }
 
 export function getDistrict(districtId) {
+    currentIndexes();
     const district = districtIndex[districtId];
     return district && district.id === districtId ? copy(district) : null;
 }
 
 export function getLegacyMunicipalities(departmentId) {
+    if (!legacyIndex) legacyIndex = indexById(legacyDepartments);
     return copy(requireEntry(legacyIndex, departmentId, 'department').cities);
 }
 

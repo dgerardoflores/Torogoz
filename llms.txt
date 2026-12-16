@@ -1,0 +1,12 @@
+# Torogoz
+
+> JavaScript and TypeScript utilities for El Salvador, including DUI, NIT, NRC, DTE catalogs, phone numbers, territorial divisions and holidays.
+
+Torogoz provides ESM and CommonJS subpath exports with TypeScript types. Document checks run locally and do not query government records. NRC validation checks format only.
+
+## Documentation
+
+- [README](https://github.com/dgerardoflores/Torogoz/blob/main/README.md): Installation, API examples and limitations.
+- [Assistant usage guide](https://github.com/dgerardoflores/Torogoz/blob/main/skills/torogoz/SKILL.md): Task-specific imports and examples.
+- [Data sources](https://github.com/dgerardoflores/Torogoz/blob/main/docs/data-sources.md): References and verification limits.
+- [npm package](https://www.npmjs.com/package/torogoz): Published versions and package information.

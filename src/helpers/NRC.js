@@ -16,3 +16,14 @@ export function normalizeNrc(document) {
 export function validateNrcFormat(document) {
     return compactNrc(document) !== null;
 }
+
+export function inspectNrc(document) {
+    const normalized = normalizeNrc(document);
+    return {
+        valid: normalized !== null,
+        kind: normalized === null ? null : 'nrc',
+        normalized,
+        reason: normalized === null ? 'INVALID_FORMAT' : null,
+        expectedCheckDigit: null
+    };
+}

@@ -395,7 +395,7 @@
             },
             {
                 "id": "0420",
-                "name": "San Antonio de la Cruz",
+                "name": "San Antonio de La Cruz",
                 "cantons": 4,
                 "postalCode": "01324"
             },
@@ -437,13 +437,13 @@
             },
             {
                 "id": "0427",
-                "name": "San José Cancasque (Cancasque)",
+                "name": "San José Cancasque",
                 "cantons": 4,
                 "postalCode": "01305"
             },
             {
                 "id": "0428",
-                "name": "San José Las Flores / Las Flores",
+                "name": "San José Las Flores",
                 "cantons": 6,
                 "postalCode": "01316"
             },
@@ -979,7 +979,7 @@
                 "id": "0821",
                 "name": "Zacatecoluca",
                 "cantons": 39,
-                "postalCode": "01624"
+                "postalCode": "01601"
             },
             {
                 "id": "0822",
@@ -1150,7 +1150,7 @@
                 "id": "1101",
                 "name": "Alegría",
                 "cantons": 8,
-                "postalCode": "03404"
+                "postalCode": "03402"
             },
             {
                 "id": "1102",
@@ -1597,83 +1597,83 @@
                 "id": "1402",
                 "name": "Bolívar",
                 "cantons": 9,
-                "postalCode": "03104"
+                "postalCode": "03105"
             },
             {
                 "id": "1403",
                 "name": "Concepción de Oriente",
                 "cantons": 4,
-                "postalCode": "03104"
+                "postalCode": "03106"
             },
             {
                 "id": "1404",
                 "name": "Conchagua",
                 "cantons": 16,
-                "postalCode": "03104"
+                "postalCode": "03107"
             },
             {
                 "id": "1405",
                 "name": "El Carmen",
                 "cantons": 11,
-                "postalCode": "03104"
+                "postalCode": "03108"
             },
             {
                 "id": "1406",
                 "name": "El Sauce",
                 "cantons": 5,
-                "postalCode": "03104"
+                "postalCode": "03109"
             },
             {
                 "id": "1407",
                 "name": "Intipucá",
                 "cantons": 2,
-                "postalCode": "03104"
+                "postalCode": "03111"
             },
             {
                 "id": "1408",
                 "name": "La Unión",
                 "cantons": 13,
-                "postalCode": "03104"
+                "postalCode": "03101"
             },
             {
                 "id": "1409",
-                "name": "Lilisque",
+                "name": "Lislique",
                 "cantons": 6,
-                "postalCode": "03104"
+                "postalCode": "03112"
             },
             {
                 "id": "1410",
                 "name": "Meanguera del Golfo",
                 "cantons": 3,
-                "postalCode": "03104"
+                "postalCode": "03113"
             },
             {
                 "id": "1411",
                 "name": "Nueva Esparta",
                 "cantons": 6,
-                "postalCode": "03104"
+                "postalCode": "03114"
             },
             {
                 "id": "1412",
                 "name": "Pasaquina",
                 "cantons": 9,
-                "postalCode": "03104"
+                "postalCode": "03116"
             },
             {
                 "id": "1413",
                 "name": "Polorós",
                 "cantons": 7,
-                "postalCode": "03104"
+                "postalCode": "03117"
             },
             {
                 "id": "1414",
                 "name": "San Alejo",
                 "cantons": 19,
-                "postalCode": "03104"
+                "postalCode": "03119"
             },
             {
                 "id": "1415",
-                "name": "San José",
+                "name": "San José La Fuente",
                 "cantons": 4,
                 "postalCode": "03104"
             },
@@ -1681,19 +1681,19 @@
                 "id": "1416",
                 "name": "Santa Rosa de Lima",
                 "cantons": 8,
-                "postalCode": "03104"
+                "postalCode": "03121"
             },
             {
                 "id": "1417",
                 "name": "Yayantique",
                 "cantons": 4,
-                "postalCode": "03104"
+                "postalCode": "03122"
             },
             {
                 "id": "1418",
                 "name": "Yucuaiquín",
                 "cantons": 9,
-                "postalCode": "03104"
+                "postalCode": "03123"
             }
         ]
     }

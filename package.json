@@ -1,26 +1,45 @@
 {
   "name": "torogoz",
   "version": "2.0.0",
-  "description": "Es una libreria de utilidades para salvadoreños",
+  "description": "Utilidades de El Salvador para JavaScript y TypeScript: DUI, NIT, NRC, DTE, teléfonos, municipios y asuetos.",
   "main": "./dist/torogoz.cjs",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "npm run build && node --test test/*.test.js && npm run typecheck",
     "prepack": "npm run build",
-    "typecheck": "tsc -p test/types/tsconfig.node.json && tsc -p test/types/tsconfig.bundler.json"
+    "typecheck": "tsc -p test/types/tsconfig.node.json && tsc -p test/types/tsconfig.bundler.json",
+    "size": "node scripts/size.mjs",
+    "compress": "node scripts/size.mjs --compress",
+    "size:readme": "node scripts/size.mjs --readme"
   },
   "keywords": [
-    "javascript",
+    "el-salvador",
     "elsalvador",
-    "DUI",
-    "NIT",
+    "salvadoran",
+    "javascript",
+    "typescript",
+    "dui",
+    "nit",
+    "nrc",
+    "dte",
+    "facturacion-electronica",
+    "e-invoicing",
+    "tax",
     "validation",
-    "validar",
-    "departamentos",
-    "municipios",
+    "validacion",
+    "documentos",
+    "licencia",
     "telefono",
-    "phone"
+    "phone",
+    "municipios",
+    "departamentos",
+    "distritos",
+    "asuetos",
+    "holidays",
+    "angular",
+    "react",
+    "vue"
   ],
   "author": "Gerardo Flores",
   "license": "ISC",
@@ -54,12 +73,106 @@
         "types": "./dist/torogoz.d.cts",
         "default": "./dist/torogoz.cjs"
       }
+    },
+    "./dui": {
+      "import": {
+        "types": "./dist/dui.d.ts",
+        "default": "./dist/dui.js"
+      },
+      "require": {
+        "types": "./dist/dui.d.cts",
+        "default": "./dist/dui.cjs"
+      }
+    },
+    "./nit": {
+      "import": {
+        "types": "./dist/nit.d.ts",
+        "default": "./dist/nit.js"
+      },
+      "require": {
+        "types": "./dist/nit.d.cts",
+        "default": "./dist/nit.cjs"
+      }
+    },
+    "./nrc": {
+      "import": {
+        "types": "./dist/nrc.d.ts",
+        "default": "./dist/nrc.js"
+      },
+      "require": {
+        "types": "./dist/nrc.d.cts",
+        "default": "./dist/nrc.cjs"
+      }
+    },
+    "./license": {
+      "import": {
+        "types": "./dist/license.d.ts",
+        "default": "./dist/license.js"
+      },
+      "require": {
+        "types": "./dist/license.d.cts",
+        "default": "./dist/license.cjs"
+      }
+    },
+    "./territory": {
+      "import": {
+        "types": "./dist/territory.d.ts",
+        "default": "./dist/territory.js"
+      },
+      "require": {
+        "types": "./dist/territory.d.cts",
+        "default": "./dist/territory.cjs"
+      }
+    },
+    "./documents": {
+      "import": {
+        "types": "./dist/documents.d.ts",
+        "default": "./dist/documents.js"
+      },
+      "require": {
+        "types": "./dist/documents.d.cts",
+        "default": "./dist/documents.cjs"
+      }
+    },
+    "./dte": {
+      "import": {
+        "types": "./dist/dte.d.ts",
+        "default": "./dist/dte.js"
+      },
+      "require": {
+        "types": "./dist/dte.d.cts",
+        "default": "./dist/dte.cjs"
+      }
+    },
+    "./phone": {
+      "import": {
+        "types": "./dist/phone.d.ts",
+        "default": "./dist/phone.js"
+      },
+      "require": {
+        "types": "./dist/phone.d.cts",
+        "default": "./dist/phone.cjs"
+      }
+    },
+    "./holidays": {
+      "import": {
+        "types": "./dist/holidays.d.ts",
+        "default": "./dist/holidays.js"
+      },
+      "require": {
+        "types": "./dist/holidays.d.cts",
+        "default": "./dist/holidays.cjs"
+      }
     }
   },
   "unpkg": "./dist/torogoz.umd.js",
   "jsdelivr": "./dist/torogoz.umd.js",
   "files": [
     "dist",
-    "README.md"
-  ]
+    "README.md",
+    "docs/data-sources.md",
+    "llms.txt",
+    "skills/torogoz/SKILL.md"
+  ],
+  "sideEffects": false
 }

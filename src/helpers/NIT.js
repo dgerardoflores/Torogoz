@@ -101,3 +101,12 @@ export function inspectNit(document) {
 export function validateNIT(document) {
     return inspectNit(document).valid;
 }
+
+// Creates a checksum-valid test value from a 13-digit NIT base.
+export function createNitFixture(base) {
+    const digit = calculateNitCheckDigit(base);
+    if (digit === null) return null;
+    const digits = base.trim().replace(/-/g, '') + digit;
+    const result = inspectNit(digits);
+    return result.valid && result.kind === 'nit' ? result.normalized : null;
+}

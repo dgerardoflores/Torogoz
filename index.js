@@ -1,2 +1,10 @@
 export { default as Torogoz } from './src/core/torogoz.js';
 export { default as TypeDocuments } from './src/interfaces/typeDocuments.js';
+export * from './src/modules/dui.js';
+export * from './src/modules/nit.js';
+export * from './src/modules/nrc.js';
+export * from './src/modules/license.js';
+export * from './src/modules/territory.js';
+export * from './src/modules/documents.js';
+export * from './src/modules/phone.js';
+export * from './src/modules/holidays.js';

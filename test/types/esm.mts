@@ -48,3 +48,52 @@ Torogoz.validateLicense(162975);
 void [license, licenseType, licenseValid, control];
 const historical: LegacyMunicipality[] = Torogoz.getMunicipalities('06');
 void historical;
+import { validateDui } from 'torogoz/dui';
+import { inspectNit } from 'torogoz/nit';
+import { getDistrict } from 'torogoz/territory';
+const subpathValid: boolean = validateDui('000162975');
+const subpathNit: NitInspection = inspectNit('000162975');
+const subpathDistrict: District | null = getDistrict('06-23-14');
+void [subpathValid, subpathNit, subpathDistrict];
+import { inspectDocument, type InspectedDocument } from 'torogoz/documents';
+import { inspectDui, createDuiFixture, formatDui } from 'torogoz/dui';
+import { createNitFixture } from 'torogoz/nit';
+import { inspectNrc } from 'torogoz/nrc';
+const inspected: InspectedDocument = inspectDocument({ typeDocument: 'NRC', document: '177368-2' });
+if (inspected.typeDocument === 'NRC') {
+    const verification: 'format' = inspected.verification;
+    void verification;
+}
+const duiInspection = inspectDui('00016297-6');
+if (!duiInspection.valid) {
+    const reason: 'INVALID_FORMAT' | 'INVALID_CHECK_DIGIT' = duiInspection.reason;
+    void reason;
+}
+void [createDuiFixture('00016297'), createNitFixture('0614050707104'), formatDui('000162975'), inspectNrc('1773682')];
+import { getDteCatalog, validateDteCatalogFields, type DteCatalogValidation } from 'torogoz/dte';
+const dteResult: DteCatalogValidation = validateDteCatalogFields({ identificacion: { tipoDte: '01' } });
+const dteName: string = getDteCatalog('CAT-002').name;
+void [dteResult, dteName];
+
+import { validatePhone, formatPhone, inspectPhone, type PhoneType } from 'torogoz/phone';
+const phoneValid: boolean = validatePhone('78901234');
+const phoneFormatted: string | null = Torogoz.formatPhone('78901234', 'e164');
+const phone = inspectPhone('78901234');
+if (phone.valid) {
+    const phoneType: PhoneType = phone.type;
+    const e164: string = phone.e164;
+    void [phoneType, e164];
+}
+// @ts-expect-error Unsupported format
+formatPhone('78901234', 'local');
+// @ts-expect-error Phone numbers must be strings
+validatePhone(78901234);
+void [phoneValid, phoneFormatted];
+
+import { getHolidays, isHoliday, type Holiday, type HolidayOptions } from 'torogoz/holidays';
+const holidayOptions: HolidayOptions = { locality: 'san-salvador' };
+const holidays: Holiday[] = getHolidays(2027, holidayOptions);
+const holiday: boolean = Torogoz.isHoliday('2027-12-25') && isHoliday('2027-08-03', holidayOptions);
+// @ts-expect-error A year must be numeric
+getHolidays('2027');
+void [holidays, holiday];

@@ -27,3 +27,21 @@ export function validateDUI(document) {
 
     return calculateDuiCheckDigit(normalized.slice(0, 8)) === normalized[9];
 }
+
+export const formatDui = normalizeDui;
+
+export function inspectDui(document) {
+    const normalized = normalizeDui(document);
+    if (!normalized) {
+        return { valid: false, kind: null, normalized: null, reason: 'INVALID_FORMAT', expectedCheckDigit: null };
+    }
+    const expectedCheckDigit = calculateDuiCheckDigit(normalized.slice(0, 8));
+    const valid = normalized[9] === expectedCheckDigit;
+    return { valid, kind: 'dui', normalized, reason: valid ? null : 'INVALID_CHECK_DIGIT', expectedCheckDigit };
+}
+
+// Deterministic test data. A checksum-valid number can coincide with a real ID.
+export function createDuiFixture(base) {
+    const digit = calculateDuiCheckDigit(base);
+    return digit === null ? null : normalizeDui(base.trim() + digit);
+}
