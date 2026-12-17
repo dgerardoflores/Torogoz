@@ -21,16 +21,18 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.29.0
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
-      - run: npm install --global npm@11.16.0
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
       - run: python3 scripts/pack-territory.py --check
-      - run: npm test
+      - run: pnpm test
       - id: release
         run: node scripts/release-version.mjs
       - if: steps.release.outputs.publish == 'true'
-        run: npm publish --access public
+        run: pnpm publish --access public --no-git-checks

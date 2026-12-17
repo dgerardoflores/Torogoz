@@ -6,7 +6,7 @@ license: ISC
 
 # Torogoz
 
-Use the module for the task to keep imports small. Install with `npm install torogoz` if the project does not already depend on it. The root export and the `Torogoz` class are also available.
+Use the module for the task to keep imports small. Install with `pnpm add torogoz` if the project does not already depend on it. The root export and the `Torogoz` class are also available.
 
 ```js
 import { inspectDui, formatDui } from 'torogoz/dui';

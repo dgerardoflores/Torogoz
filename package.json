@@ -1,13 +1,13 @@
 {
   "name": "torogoz",
-  "version": "2.0.0",
+  "version": "2.1.2",
   "description": "Utilidades de El Salvador para JavaScript y TypeScript: DUI, NIT, NRC, DTE, teléfonos, municipios y asuetos.",
   "main": "./dist/torogoz.cjs",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "npm run build && node --test test/*.test.js && npm run typecheck",
-    "prepack": "npm run build",
+    "test": "pnpm run build && node --test test/*.test.js && pnpm run typecheck",
+    "prepack": "pnpm run build",
     "typecheck": "tsc -p test/types/tsconfig.node.json && tsc -p test/types/tsconfig.bundler.json",
     "size": "node scripts/size.mjs",
     "compress": "node scripts/size.mjs --compress",
@@ -175,5 +175,6 @@
     "llms.txt",
     "skills/torogoz/SKILL.md"
   ],
-  "sideEffects": false
+  "sideEffects": false,
+  "packageManager": "pnpm@12.29.0"
 }

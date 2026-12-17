@@ -2,7 +2,7 @@
 
 [Inicio](../README.md)
 
-Instala el paquete con `npm install torogoz`. Los ejemplos usan importaciones individuales para que el bundler incluya solo lo necesario.
+Instala el paquete con `pnpm add torogoz`. Los ejemplos usan importaciones individuales para que el bundler incluya solo lo necesario.
 
 ## React
 

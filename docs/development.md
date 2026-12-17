@@ -5,19 +5,19 @@
 ## Preparar y probar
 
 ```bash
-npm ci
-npm test
+pnpm install --frozen-lockfile
+pnpm test
 ```
 
 Las pruebas compilan las distribuciones ESM, CommonJS y UMD, ejecutan las pruebas de API y comprueban los tipos. Para medir el tamaño:
 
 ```bash
-npm run size
-npm run size:imports
-npm run size:readme
+pnpm run size
+pnpm run size:imports
+pnpm run size:readme
 ```
 
-El último comando actualiza la tabla del README. `npm run compress` genera archivos gzip y Brotli en `compressed/` para servidores estáticos.
+El último comando actualiza la tabla del README. `pnpm run compress` genera archivos gzip y Brotli en `compressed/` para servidores estáticos.
 
 ## Datos
 

@@ -12,7 +12,7 @@ const output = (key, value) => {
 };
 
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
-const published = JSON.parse(run('npm', ['view', pkg.name + '@latest', '--json', '--prefer-online']));
+const published = JSON.parse(run('pnpm', ['view', pkg.name + '@latest', '--json']));
 parseVersion(pkg.version);
 parseVersion(published.version);
 
@@ -29,7 +29,7 @@ if (baseline && git('rev-parse', baseline + '^{commit}') === head) {
     const range = baseline ? baseline + '..HEAD' : 'HEAD';
     const messages = git('log', '--format=%B%x00', range).split('\0').map(s => s.trim()).filter(Boolean);
     const next = nextVersion(published.version, pkg.version, messages);
-    if (next !== pkg.version) run('npm', ['version', next, '--no-git-tag-version', '--ignore-scripts']);
+    if (next !== pkg.version) run('pnpm', ['version', next, '--no-git-checks', '--no-git-tag-version', '--ignore-scripts']);
     console.log('Publishing ' + pkg.name + '@' + next);
     output('publish', 'true');
 }
