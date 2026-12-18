@@ -1,2 +1,5 @@
 node_modules
 compressed/
+
+# macOS metadata
+.DS_Store
