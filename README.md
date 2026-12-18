@@ -4,15 +4,15 @@ JavaScript and TypeScript utilities for El Salvador.
 
 Utilidades de JavaScript y TypeScript para El Salvador.
 
-[npm](https://www.npmjs.com/package/torogoz) · [GitHub](https://github.com/dgerardoflores/Torogoz)
+[npm](https://www.npmjs.com/package/torogoz) · [GitHub](https://github.com/dgerardoflores/torogoz)
 
-## Install / Instalación
+## Installation / Instalación
 
 ```sh
 pnpm add torogoz
 ```
 
-## Quick start / Inicio rápido
+## Quick Start / Inicio rápido
 
 ```js
 import { validateDui, inspectDui } from 'torogoz/dui';
